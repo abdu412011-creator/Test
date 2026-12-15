@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقهى عبدو | Abdo Cafe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: #1c140d; color: #f5ebe0; line-height: 1.6; }
+    header { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), #3e2723; padding: 45px 20px; text-align: center; border-bottom: 3px solid #d4a373; }
+    header h1 { font-size: 2.3rem; color: #d4a373; margin-bottom: 8px; }
+    header p { font-size: 1rem; color: #e6ccb2; }
+    .container { max-width: 800px; margin: 25px auto; padding: 0 15px; }
+    h2 { text-align: center; color: #d4a373; margin-bottom: 20px; border-bottom: 1px solid #4a3525; padding-bottom: 10px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 30px; }
+    .card { background-color: #2b1e14; padding: 20px; border-radius: 10px; border: 1px solid #4a3525; text-align: center; transition: 0.3s; }
+    .card:hover { transform: translateY(-4px); border-color: #d4a373; }
+    .card h3 { color: #faedcd; margin-bottom: 8px; }
+    .price { color: #d4a373; font-weight: bold; font-size: 1.2rem; display: block; margin: 10px 0; }
+    button { background-color: #d4a373; color: #1c140d; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 1rem; width: 100%; }
+    button:hover { background-color: #e6ccb2; }
+    .cart-box { background-color: #2b1e14; padding: 20px; border-radius: 10px; border: 1px solid #d4a373; margin-bottom: 25px; text-align: center; }
+    .info { background-color: #2b1e14; padding: 20px; border-radius: 10px; text-align: center; }
+    footer { text-align: center; padding: 20px; margin-top: 35px; background-color: #120d08; color: #8c7a6b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  
+    <h1>☕ مقهى عبدو</h1>
+    <p>أجود أنواع القهوة والمشروبات الساخنة والباردة على أصولها</p>
+  </header>
+
+  <div class="container">
+    <h2>قائمة المشروبات المميزة</h2>
+    <div class="menu-grid">
+      <div class="card">
+        <h3>قهوة تركي سادة / مظبوط</h3>
+        <p>بن محمص طازج على نار هادئة</p>
+        <span class="price">25 جنيه</span>
+        <button onclick="addOrder('قهوة تركي', 25)">+ أضف للطلب</button>
+      </div>
+      <div class="card">
+        <h3>إسبريسو دبل</h3>
+        <p>جرعة تركيز عالية لعشاق القهوة</p>
+        <span class="price">35 جنيه</span>
+        <button onclick="addOrder('إسبريسو دبل', 35)">+ أضف للطلب</button>
+      </div>
+      <div class="card">
+        <h3>آيس لاتيه كراميل</h3>
+        <p>حليب بارد مع إسبريسو وصوص كراميل</p>
+        <span class="price">50 جنيه</span>
+        <button onclick="addOrder('آيس لاتيه كراميل', 50)">+ أضف للطلب</button>
+      </div>
+      <div class="card">
+        <h3>شاي بالنعناع الفريش</h3>
+        <p>شاي خمارة مع أوراق نعناع طازجة</p>
+        <span class="price">15 جنيه</span>
+        <button onclick="addOrder('شاي بالنعناع', 15)">+ أضف للطلب</button>
+      </div>
+    </div>
+
+    <div class="cart-box">
+      <h2>🧾 سلة الطلبات الحالية</h2>
+      <p id="order-list">لم تقم باختيار أي مشروب بعد.</p>
+      <p style="margin-top:10px; font-weight:bold; color:#d4a373;">الإجمالي: <span id="total">0</span> جنيه</p>
+      <button onclick="clearOrder()" style="margin-top:12px; background-color:#4a3525; color:#f5ebe0;">مسح الطلب</button>
+    </div>
+
+    <div class="info">
+      <h2>مواعيد العمل والعنوان</h2>
+      <p>📍 العنوان: الشارع الرئيسي - بجوار الميدان</p>
+      <p>🕒 يوميًا من 8 صباحًا حتى 2 بعد منتصف الليل</p>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 مقهى عبدو
+  </footer>
+
+  <script>
+    let items = [];
+    let total = 0;
+
+    function addOrder(name, price) {
+      items.push(name);
+      total += price;
+      document.getElementById('order-list').innerText = items.join(' + ');
+      document.getElementById('total').innerText = total;
+    }
+
+    function clearOrder() {
+      items = [];
+      total = 0;
+      document.getElementById('order-list').innerText = 'لم تقم باختيار أي مشروب بعد.';
+      document.getElementById('total').innerText = '0';
+    }
+  </script>
+
+</body>
+</html>
